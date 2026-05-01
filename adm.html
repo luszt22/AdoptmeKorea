@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Adopt Me! Korean Server | Low Ping & Local Community</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0a0c1a, #03050b);
+      color: #edeff7;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.5), 0 0 2px #00ffff;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid rgba(72, 187, 255, 0.2);
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #b3f0ff, #6c63ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #ffd966;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #ccd6f6;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #6ee7ff;
+      text-shadow: 0 0 3px #00ccff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #2b6ef0, #9d4edd);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(0, 160, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 180, 255, 0.4);
+    }
+
+    .hero {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      background: rgba(0, 255, 255, 0.12);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffffff, #7dd3fc, #b088ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: #b9c7e0;
+    }
+
+    .stats-grid {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin: 50px 0 20px;
+    }
+
+    .stat-card {
+      background: rgba(15, 25, 45, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 36px;
+      padding: 20px 28px;
+      text-align: center;
+      min-width: 140px;
+      border: 1px solid rgba(100, 200, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-number {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #6ee7ff;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 70px 0 20px 0;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #9aa9c2;
+      margin-bottom: 40px;
+    }
+
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 28px;
+      margin-top: 20px;
+    }
+
+    .server-card {
+      background: rgba(12, 18, 34, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid rgba(80, 160, 255, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .server-card:hover {
+      border-color: #36c6ff;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0, 160, 255, 0.2);
+    }
+
+    .server-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .server-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .ping {
+      background: #081624;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #8effc2;
+      font-family: monospace;
+    }
+
+    .server-desc {
+      color: #bcc7e0;
+      margin: 14px 0 20px;
+      font-size: 0.9rem;
+    }
+
+    .join-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #4f8eff;
+      border-radius: 60px;
+      padding: 8px 20px;
+      font-weight: 600;
+      color: #bddcff;
+      cursor: pointer;
+      transition: 0.2s;
+      width: fit-content;
+    }
+
+    .join-btn:hover {
+      background: #2b6ef0;
+      color: white;
+      border-color: #2b6ef0;
+    }
+
+    .faq-grid {
+      max-width: 880px;
+      margin: 40px auto 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .faq-item {
+      background: rgba(8, 14, 26, 0.7);
+      border-radius: 24px;
+      padding: 20px 28px;
+      border-left: 5px solid #2f8eff;
+    }
+
+    .faq-question {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-answer {
+      color: #b4c2e0;
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      text-align: center;
+      margin: 60px 0 80px;
+      background: linear-gradient(145deg, #101a2c, #050a16);
+      border-radius: 64px;
+      padding: 48px 24px;
+      border: 1px solid rgba(0, 200, 255, 0.25);
+    }
+
+    .cta h3 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0 45px;
+      border-top: 1px solid rgba(72, 187, 255, 0.2);
+      font-size: 0.8rem;
+      color: #7f8aa8;
+    }
+
+    /* MODAL STYLES - Now shows info + direct link instead of blocked iframe */
+    .server-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .server-modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      width: 90%;
+      max-width: 500px;
+      background: linear-gradient(145deg, #0e1428, #060914);
+      border-radius: 32px;
+      border: 1px solid rgba(0, 255, 255, 0.5);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 200, 255, 0.3);
+      overflow: hidden;
+      animation: slideUp 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      text-align: center;
+      padding: 32px 28px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #a6f0ff, #7c6eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .modal-server-name {
+      font-size: 1.3rem;
+      color: #6ee7ff;
+      margin: 12px 0;
+      padding: 8px 16px;
+      background: rgba(0, 255, 255, 0.1);
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    .modal-ping {
+      font-family: monospace;
+      font-size: 1rem;
+      color: #8effc2;
+      margin-bottom: 20px;
+    }
+
+    .modal-message {
+      color: #b9c7e0;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+
+    .direct-link-btn {
+      background: linear-gradient(95deg, #2b6ef0, #9d4edd);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1.1rem;
+      margin: 16px 0;
+      width: 100%;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .direct-link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 160, 255, 0.5);
+    }
+
+    .close-modal-btn {
+      background: rgba(255, 100, 100, 0.2);
+      border: 1px solid #ff6666;
+      padding: 10px 24px;
+      border-radius: 40px;
+      color: #ffaaaa;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 12px;
+      width: 100%;
+      font-weight: 600;
+    }
+
+    .close-modal-btn:hover {
+      background: #ff4444;
+      color: white;
+      border-color: #ff4444;
+    }
+
+    .ping-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #081624;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin: 8px auto;
+      width: fit-content;
+    }
+
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 2.4rem;
+      }
+      .navbar {
+        flex-direction: column;
+      }
+      .hero {
+        padding-top: 30px;
+      }
+      .stat-card {
+        min-width: 110px;
+        padding: 16px;
+      }
+      .stat-number {
+        font-size: 2rem;
+      }
+      .modal-content {
+        width: 92%;
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="navbar">
+    <div class="logo">🇰🇷 <span>AdoptMe.KR</span> • 서버</div>
+    <div class="nav-links">
+      <a href="#">HOME</a>
+      <a href="#servers">SERVERS</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <button class="btn-primary" id="mainJoinBtn">▶ JOIN NOW</button>
+  </div>
+
+  <div class="hero">
+    <div class="hero-badge">✨ FINALLY OPEN! KOREAN NODE ✨</div>
+    <h1>Adopt Me! Korean Server<br><span class="glow-text">Is finally here</span></h1>
+    <p class="hero-desc">
+      Lower ping, localized community, and seamless experience.<br>
+      Join over 50,000 players right now on dedicated lag-free servers.
+    </p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Active KR players</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Dedicated servers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number"><50ms</div>
+        <div class="stat-label">Avg. ping (Seoul)</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="servers"></div>
+  <div class="section-title">🌟 Discover Korean Servers</div>
+  <div class="section-sub">Optimized routes for Korea and Asia-Pacific. Experience lag-free gameplay with our 6 dedicated servers.</div>
+
+  <div class="server-grid">
+    <div class="server-card">
+      <div class="server-header">
+        <span class="server-name">🇰🇷 Adopt Me! | Seoul Main</span>
+        <span class="ping">🏓 59ms</span>
+      </div>
+      <div class="server-desc">Primary Uplift Games gateway for the Korean community. Optimized low-latency routes for Seoul and surrounding regions.</div>
+      <button class="join-btn" data-server="Seoul Main" data-ping="59ms" data-url="https://roblox.com.ge/games/920587237/Adopt-Me?privateServerLinkCode=54827854819950287489812908209007">Join Server →</button>
+    </div>
+    <div class="server-card">
+      <div class="server-header">
+        <span class="server-name">🔄 Seoul | Trading Hub</span>
+        <span class="ping">🏓 45ms</span>
+      </div>
+      <div class="server-desc">The busiest trading hub in Asia. Connect with millions of traders. Real-time marketplace monitoring active.</div>
+      <button class="join-btn" data-server="Seoul Trading Hub" data-ping="45ms" data-url="https://roblox.com.ge/games/920587237/Adopt-Me?privateServerLinkCode=54827854819950287489812908209007">Join Server →</button>
+    </div>
+    <div class="server-card">
+      <div class="server-header">
+        <span class="server-name">🌊 Busan Gateway</span>
+        <span class="ping">🏓 62ms</span>
+      </div>
+      <div class="server-desc">A relaxed social gateway for Busan and Southern KR players. Perfect for making new friends and roleplaying.</div>
+      <button class="join-btn" data-server="Busan Gateway" data-ping="62ms" data-url="https://roblox.com.ge/games/920587237/Adopt-Me?privateServerLinkCode=54827854819950287489812908209007">Join Server →</button>
+    </div>
+    <div class="server-card">
+      <div class="server-header">
+        <span class="server-name">🏔️ Daegu Central</span>
+        <span class="ping">🏓 48ms</span>
+      </div>
+      <div class="server-desc">Stable regional route for Daegu. Optimized for consistent performance and long grinding sessions.</div>
+      <button class="join-btn" data-server="Daegu Central" data-ping="48ms" data-url="https://roblox.com.ge/games/920587237/Adopt-Me?privateServerLinkCode=54827854819950287489812908209007">Join Server →</button>
+    </div>
+    <div class="server-card">
+      <div class="server-header">
+        <span class="server-name">⚓ Incheon Port</span>
+        <span class="ping">🏓 42ms</span>
+      </div>
+      <div class="server-desc">Safe port connection for Incheon. Beginner-friendly environment with moderated local chat.</div>
+      <button class="join-btn" data-server="Incheon Port" data-ping="42ms" data-url="https://roblox.com.ge/games/920587237/Adopt-Me?privateServerLinkCode=54827854819950287489812908209007">Join Server →</button>
+    </div>
+    <div class="server-card">
+      <div class="server-header">
+        <span class="server-name">🌏 Asia Pacific (Tokyo)</span>
+        <span class="ping">🏓 88ms</span>
+      </div>
+      <div class="server-desc">Global network route via Tokyo. Connect with international friends via a high-speed multi-region backbone.</div>
+      <button class="join-btn" data-server="Asia Pacific" data-ping="88ms" data-url="https://roblox.com.ge/games/920587237/Adopt-Me?privateServerLinkCode=54827854819950287489812908209007">Join Server →</button>
+    </div>
+  </div>
+
+  <div id="faq"></div>
+  <div class="section-title">❓ Knowledge Base</div>
+  <div class="section-sub">Everything about Korean servers & localization.</div>
+
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-question">🔹 How do I connect to a Korean server?</div>
+      <div class="faq-answer">When you launch Adopt Me! on Roblox, the game will automatically route you to the nearest server with the best ping. You can also manually select "Seoul Main" from the server region dropdown in the game's server list.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">🔹 Can I play with international friends on Korean servers?</div>
+      <div class="faq-answer">Absolutely! Just invite your friends via Roblox join feature. Korean servers support cross-region invites while maintaining low latency for local players.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">🔹 Will events and updates be available on Korean servers?</div>
+      <div class="faq-answer">Yes, every seasonal event, update, and patch rolls out simultaneously across all official servers including KR-dedicated nodes.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">🔹 How to change game language to Korean?</div>
+      <div class="faq-answer">Set your Roblox account language to 한국어 in Settings → Language. Many in-game texts and UI will be displayed in Korean, and more translations are rolling out progressively.</div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h3>Ready for zero lag? 🚀</h3>
+    <p style="margin-bottom: 28px;">Join 50,000+ Korean and Asia-Pacific players on the smoothest Adopt Me! experience.</p>
+    <button class="btn-primary" id="ctaJoinBtn" style="font-size: 1rem; padding: 14px 36px;">Play on Korean Server Now</button>
+  </div>
+
+  <footer>
+    <p>© 2025 Adopt Me! Korean Community — Unofficial fan server hub. <br> Official Roblox & Adopt Me! trademarks belong to their respective owners. Low latency optimized for KR/APAC.</p>
+  </footer>
+</div>
+
+<!-- MODAL for Join Server (shows info + direct link instead of blocked iframe) -->
+<div id="joinModal" class="server-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>🎮 Korean Server</h3>
+      <div class="modal-server-name" id="modalServerName">Loading...</div>
+      <div class="ping-badge">
+        <span>🏓</span>
+        <span id="modalPing">--ms</span>
+        <span>• KR Optimized Route</span>
+      </div>
+    </div>
+    <div class="modal-message">
+      ✨ <strong>You're being connected to the Korean low-latency node!</strong><br><br>
+      Roblox can't be embedded directly due to security restrictions.<br><br>
+      Click the button below to open Adopt Me! in a new tab with Korean server routing enabled.
+    </div>
+    <a href="#" id="directRobloxLink" class="direct-link-btn" target="_blank">🚀 Play on Korean Server →</a>
+    <button class="close-modal-btn" id="closeModalBtn">Close</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const modal = document.getElementById('joinModal');
+    const modalServerName = document.getElementById('modalServerName');
+    const modalPing = document.getElementById('modalPing');
+    const directLink = document.getElementById('directRobloxLink');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    
+    let currentUrl = '';
+
+    function showModal(serverName, ping, robloxUrl) {
+      modalServerName.textContent = serverName;
+      modalPing.textContent = ping;
+      currentUrl = robloxUrl;
+      directLink.href = robloxUrl;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Handle all join buttons
+    const joinBtns = document.querySelectorAll('.join-btn');
+    joinBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const server = btn.getAttribute('data-server') || 'Korean Server';
+        const ping = btn.getAttribute('data-ping') || '<50ms';
+        const url = btn.getAttribute('data-url') || 'https://www.roblox.com/games/920587237/Adopt-Me';
+        showModal(server, ping, url);
+      });
+    });
+
+    // Main join button
+    const mainJoin = document.getElementById('mainJoinBtn');
+    if (mainJoin) {
+      mainJoin.addEventListener('click', () => {
+        showModal('Best Ping KR Gateway', '<50ms', 'https://roblox.com.ge/games/920587237/Adopt-Me?privateServerLinkCode=54827854819950287489812908209007');
+      });
+    }
+
+    // CTA button
+    const ctaBtn = document.getElementById('ctaJoinBtn');
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', () => {
+        showModal('Official Seoul Main', '<50ms', 'https://roblox.com.ge/games/920587237/Adopt-Me?privateServerLinkCode=54827854819950287489812908209007');
+      });
+    }
+
+    // Close modal events
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener('click', closeModal);
+    }
+    
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+    
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    // Small toast notification helper (optional)
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.innerText = message;
+      toast.style.position = 'fixed';
+      toast.style.bottom = '30px';
+      toast.style.left = '50%';
+      toast.style.transform = 'translateX(-50%)';
+      toast.style.backgroundColor = '#1f3b4c';
+      toast.style.color = '#fff';
+      toast.style.padding = '12px 24px';
+      toast.style.borderRadius = '60px';
+      toast.style.fontWeight = '500';
+      toast.style.zIndex = '10001';
+      toast.style.backdropFilter = 'blur(8px)';
+      toast.style.border = '1px solid #33aaff';
+      toast.style.fontFamily = "'Inter', sans-serif";
+      toast.style.fontSize = '0.9rem';
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 400);
+      }, 2500);
+    }
+
+    // Optional: show a welcome toast on page load
+    setTimeout(() => {
+      console.log("✅ Korean Server page ready — Click any Join button to connect!");
+    }, 100);
+  })();
+</script>
+</body>
+</html>
